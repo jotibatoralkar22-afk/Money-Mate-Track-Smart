@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoneyMate – Smart Money Management Made Simple</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#16c05a;
+    --mint:#2de6a0;
+    --green-dark:#0c8a5a;
+    --navy:#04182c;
+    --navy2:#062a4d;
+    --blue:#1b6fe8;
+    --gold:#ffc928;
+    --ink:#0b1b33;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',system-ui,sans-serif;background:#f3f8fd;color:var(--ink);overflow-x:hidden}
+
+  /* ---------- Navbar ---------- */
+  .navbar{
+    background:var(--navy);padding:.8rem 0;
+    border-radius:0 0 40px 40px;position:sticky;top:0;z-index:1000;
+    box-shadow:0 8px 24px rgba(0,0,0,.25);
+  }
+  .logo-mark{
+    width:46px;height:46px;border-radius:13px;flex-shrink:0;
+    background:linear-gradient(135deg,var(--blue),var(--green));
+    display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;color:#fff;
+    position:relative;box-shadow:0 6px 16px rgba(22,192,90,.45);
+  }
+  .logo-mark .coin{
+    position:absolute;right:-8px;bottom:-8px;width:20px;height:20px;border-radius:50%;
+    background:var(--gold);color:#8a5a00;font-size:.7rem;display:flex;align-items:center;justify-content:center;border:2px solid #fff3b0;
+  }
+  .brand{font-weight:800;font-size:1.7rem;line-height:1;color:#fff}
+  .brand b{color:var(--green)}
+  .brand-tag{font-size:.7rem;color:#dfe9ff}
+  .nav-link{color:#fff!important;font-weight:500;padding:.6rem 1.1rem!important;position:relative}
+  .nav-link::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:3px;background:var(--green);border-radius:3px;transition:.3s;transform:translateX(-50%)}
+  .nav-link:hover::after,.nav-link.active::after{width:100%}
+  .nav-link.active{color:var(--green)!important}
+  .btn-signin{border:2px solid #fff;color:#fff;border-radius:50px;padding:.5rem 1.4rem;font-weight:500;transition:.25s}
+  .btn-signin:hover{background:#fff;color:var(--navy)}
+  .btn-signup{background:linear-gradient(90deg,#1dd35e,#0aa56a);color:#fff;border-radius:50px;padding:.5rem 1.5rem;font-weight:600;border:none;transition:.25s;box-shadow:0 6px 16px rgba(22,192,90,.4)}
+  .btn-signup:hover{transform:translateY(-3px);color:#fff;box-shadow:0 12px 22px rgba(22,192,90,.5)}
+  .navbar-toggler{border-color:rgba(255,255,255,.4)}
+  .navbar-toggler-icon{filter:invert(1)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;padding:3.5rem 0 5.5rem;margin-top:-40px;padding-top:6rem;
+    background:
+      radial-gradient(circle at 80% 40%,#14b98255 0%,transparent 45%),
+      linear-gradient(120deg,#05204a 0%,#07366b 45%,#0a8f73 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;left:-5%;right:-5%;bottom:-70px;height:120px;background:#f3f8fd;border-radius:50% 50% 0 0;
+  }
+  .about-pill{
+    display:inline-flex;align-items:center;gap:.5rem;background:#a8f5d1;color:#064b36;font-weight:600;
+    padding:.35rem 1rem .35rem .45rem;border-radius:50px;font-size:.95rem;
+  }
+  .about-pill i{background:#16a870;color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+  .hero h1{font-weight:800;font-size:clamp(2.2rem,5vw,3.7rem);line-height:1.1;margin:1rem 0}
+  .hero h1 .grad{color:var(--mint);position:relative;display:inline-block}
+  .hero h1 .grad::after{
+    content:"";position:absolute;left:0;bottom:-6px;width:100%;height:8px;
+    border-bottom:4px solid var(--green);border-radius:0 0 50% 50%;
+  }
+  .hero p.lead{max-width:540px;font-size:1.1rem;opacity:.95}
+  .btn-journey{
+    background:linear-gradient(90deg,#1dd35e,#0aa56a);color:#fff;font-weight:600;border:none;border-radius:50px;
+    padding:.8rem 1.7rem;box-shadow:0 10px 24px rgba(22,192,90,.45);transition:.25s;
+  }
+  .btn-journey:hover{transform:translateY(-4px);color:#fff;box-shadow:0 16px 30px rgba(22,192,90,.55)}
+  .btn-journey i{transition:.25s}
+  .btn-journey:hover i{transform:translateX(5px)}
+
+  /* Hero art */
+  .hero-art{position:relative;height:400px;perspective:1200px}
+  .blob-bg{position:absolute;right:0;top:0;width:90%;height:100%;border-radius:50%;background:radial-gradient(circle,#28e0a066,#0a5a6a22 70%);}
+  .phone{
+    position:absolute;right:12%;top:0;width:200px;height:380px;border-radius:32px;
+    background:linear-gradient(160deg,#0a2a5e,#06183a);border:6px solid #5db0ff;
+    transform:rotate(12deg);box-shadow:0 30px 60px rgba(0,0,0,.5);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    animation:phone 5s ease-in-out infinite;
+  }
+  .phone .logo-mark{width:62px;height:62px;font-size:2rem;margin-bottom:.8rem}
+  .phone .b{font-weight:800;font-size:1.6rem;line-height:1}
+  .phone .b b{color:var(--green)}
+  .phone small{font-size:.7rem;opacity:.9}
+  .phone .mini{display:flex;align-items:flex-end;gap:6px;height:60px;margin-top:1.2rem}
+  .phone .mini i{width:12px;background:linear-gradient(#5dff9f,#16a85a);border-radius:3px 3px 0 0;animation:grow 2s ease-in-out infinite alternate}
+  .phone .mini i:nth-child(1){height:30%}.phone .mini i:nth-child(2){height:50%;animation-delay:.2s}
+  .phone .mini i:nth-child(3){height:75%;animation-delay:.4s}.phone .mini i:nth-child(4){height:100%;animation-delay:.6s}
+  @keyframes grow{to{transform:scaleY(.8);transform-origin:bottom}}
+  @keyframes phone{50%{transform:rotate(12deg) translateY(-14px)}}
+  .wallet{
+    position:absolute;left:4%;bottom:50px;width:200px;height:150px;border-radius:22px;
+    background:linear-gradient(145deg,#2a86ff,#0b45b8);box-shadow:0 22px 36px rgba(0,0,0,.45);
+    transform:rotate(-8deg);animation:bob 4s ease-in-out infinite;
+  }
+  .wallet::before{content:"";position:absolute;inset:8px;border:2px dashed rgba(255,255,255,.4);border-radius:16px}
+  .wallet::after{content:"";position:absolute;right:-8px;top:46px;width:44px;height:48px;border-radius:14px;background:#1a56d0;border:2px solid #4b92ff}
+  .wallet .clasp{position:absolute;right:6px;top:60px;width:20px;height:20px;border-radius:50%;background:var(--gold);z-index:2}
+  .big-coin{
+    position:absolute;left:42%;bottom:40px;width:120px;height:120px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#fff2a8,var(--gold) 60%,#d49a00);
+    color:#a56a00;font-size:3.4rem;font-weight:800;display:flex;align-items:center;justify-content:center;
+    border:5px solid #ffe27a;box-shadow:0 16px 30px rgba(0,0,0,.4);animation:bob 3.5s ease-in-out infinite reverse;
+  }
+  .coin-top{position:absolute;left:12%;bottom:170px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff2a8,var(--gold));border:4px solid #ffe27a;transform:rotate(-15deg);z-index:0}
+  .coin-stack{position:absolute;right:0;bottom:40px;display:flex;flex-direction:column;gap:-6px;animation:bob 4.5s ease-in-out infinite}
+  .coin-stack span{width:110px;height:26px;border-radius:50%;background:linear-gradient(#ffe27a,#e5a800);border:2px solid #fff0a0;margin-top:-8px;box-shadow:0 4px 6px rgba(0,0,0,.25)}
+  .leaf{position:absolute;color:#2fd16b;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3));animation:sway 5s ease-in-out infinite}
+  @keyframes sway{50%{transform:rotate(8deg) translateY(-6px)}}
+  @keyframes bob{50%{transform:translateY(-14px)}}
+  .spark{position:absolute;color:#7dffd0;animation:twinkle 2.2s infinite}
+  @keyframes twinkle{50%{opacity:.2;transform:scale(.6)}}
+
+  /* ---------- Info cards ---------- */
+  .info-wrap{margin-top:-30px;position:relative;z-index:2}
+  .info-panel{
+    background:#fff;border:1.5px solid #cfe3f7;border-radius:22px;padding:1.4rem 0;
+    box-shadow:0 14px 40px rgba(20,60,120,.1);
+  }
+  .info-col{padding:.4rem 1.6rem;height:100%}
+  .info-col + .info-col{border-left:1px solid #d6e4f4}
+  .info-ico{
+    width:74px;height:74px;border-radius:50%;background:#c9f7df;display:flex;align-items:center;justify-content:center;
+    font-size:2.2rem;color:#0a9d5c;flex-shrink:0;transition:.4s;
+  }
+  .info-col:hover .info-ico{transform:rotateY(360deg) scale(1.08)}
+  .info-col h4{font-weight:700;margin:0}
+  .info-col p{font-size:.85rem;color:#2a3a55;margin:.4rem 0 .5rem}
+  .info-col .ul{width:70px;height:2px;background:var(--green)}
+  .why-list{list-style:none;padding:0;margin:.4rem 0 0}
+  .why-list li{display:flex;align-items:center;gap:.6rem;margin-bottom:.3rem;font-size:.95rem}
+  .why-list i{color:#fff;background:var(--green);border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+  .script{
+    font-family:'Caveat',cursive;font-size:2.5rem;line-height:1.05;color:#0b3a66;font-weight:700;transform:rotate(-6deg);
+  }
+  .script span{display:block}
+  .script::after{content:"";display:block;width:75%;height:4px;background:var(--green);border-radius:50%;margin:.3rem 0 0 auto}
+
+  /* ---------- Special ---------- */
+  .sec-title{display:flex;align-items:center;gap:1.2rem;justify-content:center;font-weight:700;font-size:1.7rem;margin:2.2rem 0 1.4rem}
+  .sec-title::before,.sec-title::after{content:"";flex:0 1 160px;height:2px;background:var(--green-dark)}
+  .sec-title span{color:var(--green)}
+  .feat{
+    background:#fff;border:1.5px solid #cfe3f7;border-radius:18px;padding:1rem 1.1rem;height:100%;
+    display:flex;align-items:center;gap:1rem;transition:.35s;
+  }
+  .feat:hover{transform:translateY(-8px) rotateX(4deg);box-shadow:0 18px 36px rgba(22,192,90,.22);border-color:var(--green)}
+  .feat .fi{
+    width:88px;height:88px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:2.6rem;
+  }
+  .feat h6{font-weight:700;font-size:1.05rem;margin-bottom:.2rem}
+  .feat p{font-size:.85rem;color:#2a3a55;margin:0}
+  .f1 .fi{background:#cdeefa;color:#12a24d}
+  .f2 .fi{background:#cdf5e2;color:#16a85a}
+  .f3 .fi{background:#c6ebfb;color:#1b6fe8}
+  .f4 .fi{background:#cdf5e2;color:#16a85a}
+
+  /* ---------- Promise ---------- */
+  .promise{
+    background:linear-gradient(90deg,#04182c,#062a4d);color:#fff;border-radius:22px;padding:1.2rem 1.6rem;
+    display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;box-shadow:0 14px 30px rgba(4,24,44,.35);
+  }
+  .promise .hs{font-size:3rem;color:#3be07c;flex-shrink:0;animation:shake 3s ease-in-out infinite}
+  @keyframes shake{10%,30%{transform:rotate(-10deg)}20%,40%{transform:rotate(10deg)}50%{transform:none}}
+  .promise h5{font-weight:700;margin:0}
+  .promise p{margin:0;font-size:.92rem}
+  .promise .sep{width:2px;align-self:stretch;background:var(--green);opacity:.7}
+  .btn-join{
+    background:linear-gradient(90deg,#27e6a0,#16c05a);color:var(--navy);font-weight:700;border:none;border-radius:50px;
+    padding:.75rem 1.8rem;transition:.25s;white-space:nowrap;
+  }
+  .btn-join:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(39,230,160,.5);color:var(--navy)}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--navy);color:#fff;margin-top:1.8rem;padding:1rem 0}
+  footer .logo-mark{width:42px;height:42px;font-size:1.3rem}
+  footer .brand{font-size:1.5rem}
+  footer .f-link{color:#fff;text-decoration:none;margin:0 1rem;transition:.25s}
+  footer .f-link:hover{color:var(--green)}
+  .social{display:flex;gap:.9rem;padding-left:1.6rem;border-left:2px solid #dfe9ff55}
+  .social a{
+    width:36px;height:36px;border-radius:50%;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;transition:.3s;text-decoration:none;
+  }
+  .social a:hover{background:var(--green);color:#fff;transform:translateY(-4px) rotate(360deg)}
+  .copy{font-size:.85rem}
+
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.show{opacity:1;transform:none}
+  .fade-up{opacity:0;transform:translateY(30px);animation:up .9s forwards}
+  @keyframes up{to{opacity:1;transform:none}}
+
+  @media(max-width:991px){
+    .navbar{border-radius:0 0 24px 24px}
+    .hero{padding-top:5rem}
+    .hero-art{height:340px;margin-top:2rem}
+    .info-col + .info-col{border-left:none;border-top:1px solid #d6e4f4;margin-top:1rem;padding-top:1rem}
+    .script{text-align:center;transform:rotate(-3deg)}
+    .promise .sep{display:none}
+    .social{border-left:none;padding-left:0;justify-content:center}
+    .sec-title{font-size:1.3rem}
+    .sec-title::before,.sec-title::after{flex:0 1 40px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+      <div class="logo-mark">M<span class="coin">₹</span></div>
+      <div><div class="brand">Money<b>Mate</b></div><div class="brand-tag">Track Smart, Save More.</div></div>
+    </a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <div class="d-flex gap-2 mt-3 mt-lg-0">
+        <a href="#" class="btn btn-signin">Sign In</a>
+        <a href="#" class="btn btn-signup">Sign Up</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="home">
+  <div class="container position-relative">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7 fade-up">
+        <span class="about-pill"><i class="bi bi-info-lg"></i>About MoneyMate</span>
+        <h1>Smart Money Management<br><span class="grad">Made Simple</span></h1>
+        <p class="lead">MoneyMate is your personal finance companion that helps you track expenses, manage budgets, save money and achieve your financial goals — effortlessly.</p>
+        <a href="#about" class="btn btn-journey mt-2">Start Your Journey <i class="bi bi-arrow-right ms-2"></i></a>
+      </div>
+
+      <div class="col-lg-5 d-none d-md-block">
+        <div class="hero-art">
+          <div class="blob-bg"></div>
+          <i class="bi bi-flower1 leaf" style="right:34%;top:0;font-size:5rem;transform:rotate(-20deg)"></i>
+          <i class="bi bi-flower2 leaf" style="right:0;top:60px;font-size:4rem;animation-delay:1s"></i>
+          <i class="bi bi-stars spark" style="left:2%;top:20%;font-size:1.6rem"></i>
+          <i class="bi bi-stars spark" style="right:2%;top:5%;font-size:1.1rem;animation-delay:.8s"></i>
+
+          <div class="phone">
+            <div class="logo-mark">M<span class="coin">₹</span></div>
+            <div class="b">Money<b>Mate</b></div>
+            <small>Track Smart, Save More.</small>
+            <div class="mini"><i></i><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="coin-top"></div>
+          <div class="wallet"><span class="clasp"></span></div>
+          <div class="big-coin">₹</div>
+          <div class="coin-stack"><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ ABOUT PANEL ============ -->
+<section class="container info-wrap" id="about">
+  <div class="info-panel reveal">
+    <div class="row g-0 align-items-stretch">
+      <div class="col-lg-4">
+        <div class="info-col d-flex gap-3">
+          <div class="info-ico"><i class="bi bi-bullseye"></i></div>
+          <div>
+            <h4>Our Mission</h4>
+            <p>To empower everyone — students, professionals, and families — to take control of their finances with smart, simple and secure tools.</p>
+            <div class="ul"></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3">
+        <div class="info-col d-flex gap-3">
+          <div class="info-ico"><i class="bi bi-lightbulb-fill" style="color:#f5b800"></i></div>
+          <div>
+            <h4>Our Vision</h4>
+            <p>A financially aware and disciplined world, where everyone can plan, save and grow for a better tomorrow.</p>
+            <div class="ul"></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3">
+        <div class="info-col">
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <div class="info-ico" style="width:46px;height:46px;font-size:1.4rem;background:#0b3a4a;color:#2fd16b"><i class="bi bi-star-fill"></i></div>
+            <h4 class="fs-5">Why MoneyMate?</h4>
+          </div>
+          <ul class="why-list">
+            <li><i class="bi bi-check-lg"></i>Easy Expense Tracking</li>
+            <li><i class="bi bi-check-lg"></i>Smart Budget Planning</li>
+            <li><i class="bi bi-check-lg"></i>Savings Goals</li>
+            <li><i class="bi bi-check-lg"></i>Beautiful Reports &amp; Insights</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-2 d-flex align-items-center justify-content-center">
+        <div class="info-col script"><span>Plan Better...</span><span>Live Better...</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPECIAL ============ -->
+<section class="container" id="features">
+  <h2 class="sec-title reveal">What Makes <span>MoneyMate</span> Special?</h2>
+  <div class="row g-3 reveal" style="perspective:1000px">
+    <div class="col-md-6 col-xl-3">
+      <div class="feat f1">
+        <div class="fi"><i class="bi bi-graph-up-arrow"></i></div>
+        <div><h6>Track Expenses</h6><p>Know where your money goes, every day.</p></div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="feat f2">
+        <div class="fi"><i class="bi bi-piggy-bank-fill"></i></div>
+        <div><h6>Manage Your Budget</h6><p>Set limits and stay on track.</p></div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="feat f3">
+        <div class="fi"><i class="bi bi-safe2-fill"></i></div>
+        <div><h6>Grow Your Savings</h6><p>Save smart for your dreams.</p></div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="feat f4">
+        <div class="fi"><i class="bi bi-pie-chart-fill"></i></div>
+        <div><h6>Get Insightful Reports</h6><p>Visual reports for better decisions.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROMISE ============ -->
+<section class="container mt-4" id="contact">
+  <div class="promise reveal">
+    <i class="bi bi-hand-thumbs-up-fill hs"></i>
+    <div class="flex-grow-1">
+      <h5>Our Promise</h5>
+      <p>We are committed to providing a secure, reliable and easy-to-use platform to help you manage your money better.</p>
+    </div>
+    <div class="sep d-none d-lg-block"></div>
+    <a href="#" class="btn btn-join">Join MoneyMate Today <i class="bi bi-arrow-right ms-1"></i></a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="row align-items-center gy-3 text-center text-lg-start">
+      <div class="col-lg-3 d-flex align-items-center gap-2 justify-content-center justify-content-lg-start">
+        <div class="logo-mark">M<span class="coin">₹</span></div>
+        <div><div class="brand">Money<b>Mate</b></div><div class="brand-tag">Track Smart, Save More.</div></div>
+      </div>
+      <div class="col-lg-4 text-center">
+        <a href="#home" class="f-link">Home</a>
+        <a href="#about" class="f-link">About</a>
+        <a href="#features" class="f-link">Features</a>
+        <a href="#contact" class="f-link">Contact</a>
+      </div>
+      <div class="col-lg-3 d-flex justify-content-center">
+        <div class="social">
+          <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 copy text-lg-end">© <span id="yr">2025</span> MoneyMate. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Active nav link on scroll
+  const links = document.querySelectorAll('.nav-link');
+  const sections = ['home', 'about', 'features', 'contact'].map(id => document.getElementById(id));
+  addEventListener('scroll', () => {
+    let current = 'home';
+    sections.forEach(s => { if (s && scrollY >= s.offsetTop - 160) current = s.id; });
+    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+  });
+
+  // Close mobile menu after clicking a link
+  links.forEach(l => l.addEventListener('click', () => {
+    const m = document.getElementById('nav');
+    if (m.classList.contains('show')) bootstrap.Collapse.getInstance(m).hide();
+  }));
+
+  // Hero parallax (desktop)
+  const art = document.querySelector('.hero-art');
+  document.querySelector('.hero').addEventListener('mousemove', e => {
+    if (!art || innerWidth < 992) return;
+    const x = (e.clientX / innerWidth - .5) * 12, y = (e.clientY / innerHeight - .5) * 12;
+    art.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+  });
+</script>
+</body>
+</html>
