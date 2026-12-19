@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoneyMate – Create Your Account</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#16c05a;
+    --green-dark:#0c8a5a;
+    --mint:#2de6a0;
+    --navy:#06203a;
+    --blue:#1b8cf0;
+    --gold:#ffc928;
+    --ink:#0b1b33;
+  }
+  *{box-sizing:border-box}
+  body{
+    font-family:'Poppins',system-ui,sans-serif;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 15% 20%,#0d5a63 0%,transparent 45%),
+      radial-gradient(circle at 80% 95%,#18d58a55 0%,transparent 40%),
+      linear-gradient(135deg,#04182c 0%,#08383f 55%,#0b6a55 100%);
+    color:#fff;overflow-x:hidden;
+  }
+
+  /* Blobs */
+  .blob{position:fixed;border-radius:50%;z-index:0;pointer-events:none}
+  .blob.b1{width:560px;height:560px;right:-180px;top:-240px;background:linear-gradient(135deg,#6ff0c0,#1fe08d);opacity:.5;animation:float 12s ease-in-out infinite}
+  .blob.b2{width:440px;height:440px;left:-160px;bottom:-200px;background:linear-gradient(135deg,#29e58a,#0e9a63);opacity:.6;animation:float 14s ease-in-out infinite reverse}
+  .blob.b3{width:240px;height:240px;left:38%;bottom:-120px;background:#6bffb0;opacity:.18;animation:float 10s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(30px) translateX(-20px) scale(1.05)}}
+
+  .page{position:relative;z-index:1;min-height:100vh;padding:1.5rem 0}
+
+  /* Logo */
+  .logo-mark{
+    width:72px;height:72px;border-radius:18px;flex-shrink:0;
+    background:linear-gradient(135deg,var(--blue),var(--green));
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:2.3rem;font-weight:800;color:#fff;position:relative;
+    box-shadow:0 8px 24px rgba(22,192,90,.45);
+  }
+  .logo-mark .arrow{position:absolute;top:-14px;right:-12px;font-size:1.8rem;color:#3be07c}
+  .logo-mark .coin{
+    position:absolute;right:-12px;bottom:-12px;width:30px;height:30px;border-radius:50%;
+    background:var(--gold);color:#8a5a00;font-size:1rem;display:flex;align-items:center;justify-content:center;
+    border:2px solid #fff3b0;
+  }
+  .brand{font-weight:800;font-size:3.2rem;line-height:1}
+  .brand b{color:var(--mint)}
+  .tag{font-weight:500;font-size:1.1rem}
+
+  /* Left */
+  .join{font-weight:800;font-size:clamp(2rem,4vw,3rem);margin:0}
+  .join span{color:var(--mint)}
+  .sub{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:500;line-height:1.25}
+  .benefit{display:flex;align-items:center;gap:1rem;margin-bottom:.9rem;transition:.3s}
+  .benefit:hover{transform:translateX(8px)}
+  .benefit .ic{
+    width:62px;height:62px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(145deg,#1fbf7c,#0d7a58);
+    display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:#fff;
+    box-shadow:0 0 22px rgba(25,230,140,.3);
+  }
+  .benefit h6{margin:0;font-weight:600}
+  .benefit small{opacity:.9}
+
+  /* Illustration */
+  .illus{position:relative;height:430px}
+  .script{
+    position:absolute;right:6%;top:0;font-family:'Caveat',cursive;font-size:2.1rem;line-height:1;font-weight:700;
+    transform:rotate(-12deg);z-index:3;
+  }
+  .script::after{content:"";display:block;width:80%;height:3px;background:#fff;border-radius:50%;margin-top:6px;transform:rotate(-8deg)}
+  .phone{
+    position:absolute;left:4%;top:70px;width:110px;height:210px;border-radius:20px;
+    background:linear-gradient(160deg,#0a2a5e,#06183a);border:5px solid #1a2a40;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-6deg);
+    box-shadow:0 18px 34px rgba(0,0,0,.5);animation:bob 5s ease-in-out infinite;z-index:3;
+  }
+  .phone i.big{font-size:2.2rem;color:var(--mint)}
+  .phone small{font-size:.6rem;font-weight:700}
+  .phone .chk{width:34px;height:34px;border-radius:50%;background:#16c05a;display:flex;align-items:center;justify-content:center;margin-top:.5rem}
+  .girl{
+    position:absolute;left:26%;bottom:60px;width:270px;height:290px;border-radius:50% 50% 30px 30px;
+    background:linear-gradient(160deg,#17a06b,#0b6b4d);display:flex;justify-content:center;
+    box-shadow:0 24px 44px rgba(0,0,0,.4);z-index:1;
+  }
+  .girl .face{
+    margin-top:-80px;width:140px;height:140px;border-radius:50%;background:#ffd9bd;
+    border:7px solid #2b1a14;box-shadow:0 -12px 0 #2b1a14 inset;
+    display:flex;align-items:center;justify-content:center;font-size:3.6rem;
+  }
+  .podium{
+    position:absolute;left:6%;right:2%;bottom:0;height:46px;border-radius:50%;
+    background:linear-gradient(#7aa9e0,#3f72b8);box-shadow:0 10px 24px rgba(0,0,0,.35);z-index:0;
+  }
+  .piggy{position:absolute;left:6%;bottom:30px;font-size:6rem;z-index:4;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+  .coin-stack{position:absolute;left:38%;bottom:28px;z-index:4;display:flex;flex-direction:column;align-items:center;animation:bob 4.5s ease-in-out infinite reverse}
+  .coin-stack span{width:90px;height:22px;border-radius:50%;background:linear-gradient(#ffe27a,#e5a800);border:2px solid #fff0a0;margin-top:-8px}
+  .big-coin{
+    position:absolute;left:30%;bottom:10px;z-index:5;width:66px;height:66px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#fff2a8,var(--gold));border:4px solid #ffe27a;
+    color:#a56a00;font-weight:800;font-size:1.8rem;display:flex;align-items:center;justify-content:center;
+  }
+  .plant{position:absolute;right:6%;bottom:40px;z-index:4;font-size:5rem;color:#2fd16b;transform-origin:bottom;animation:sway 5s ease-in-out infinite}
+  @keyframes sway{50%{transform:rotate(6deg)}}
+  @keyframes bob{50%{transform:translateY(-12px)}}
+  .spark{position:absolute;color:#fff95a;font-size:1.6rem;animation:twinkle 2s infinite}
+  @keyframes twinkle{50%{opacity:.2;transform:scale(.6)}}
+
+  /* Right */
+  .top-signin{display:flex;align-items:center;justify-content:flex-end;gap:1rem;font-size:.9rem;margin-bottom:.8rem;color:var(--ink)}
+  .btn-outline-pill{
+    border:2px solid var(--navy);color:var(--navy);border-radius:50px;padding:.4rem 1.2rem;font-weight:600;text-decoration:none;
+    background:rgba(255,255,255,.6);transition:.25s
+  }
+  .btn-outline-pill:hover{background:var(--navy);color:#fff}
+  .card-signup{
+    background:rgba(255,255,255,.98);color:var(--ink);border-radius:36px;
+    padding:1.6rem 2.2rem 1.4rem;box-shadow:0 30px 70px rgba(0,0,0,.45);
+  }
+  .card-signup .logo-mark{width:54px;height:54px;font-size:1.7rem;border-radius:14px}
+  .card-signup .logo-mark .arrow{font-size:1.3rem;top:-11px;right:-9px}
+  .card-signup .logo-mark .coin{width:22px;height:22px;font-size:.75rem;right:-9px;bottom:-9px}
+  .card-signup h2{font-weight:800;font-size:1.9rem;color:var(--navy)}
+  .card-signup a{color:var(--green-dark);font-weight:600;text-decoration:none}
+  .card-signup a:hover{text-decoration:underline}
+
+  .field{
+    display:flex;align-items:center;gap:.9rem;border:1.5px solid #c9d7f0;border-radius:50px;
+    padding:.1rem 1.3rem;background:#f8fbff;margin-bottom:.7rem;transition:.25s;
+  }
+  .field:focus-within{border-color:var(--green);box-shadow:0 0 0 .2rem rgba(22,192,90,.15);background:#fff}
+  .field.invalid{border-color:#e5384a;box-shadow:0 0 0 .2rem rgba(229,56,74,.12)}
+  .field i{font-size:1.2rem;color:var(--ink)}
+  .field input{border:0;outline:0;flex:1;padding:.75rem 0;background:transparent;font-size:.98rem}
+  .field button{border:0;background:none;padding:0;color:var(--ink)}
+  .err{font-size:.74rem;color:#e5384a;margin:-.45rem 0 .5rem 1.2rem;display:none}
+
+  .cat-label{font-weight:600;margin:.4rem 0 .5rem}
+  .cats{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+  .cat{
+    border:1.5px solid #c9d7f0;border-radius:50px;padding:.5rem 1.1rem;background:#f8fbff;cursor:pointer;
+    display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;transition:.25s;user-select:none;
+  }
+  .cat:hover{transform:translateY(-3px);box-shadow:0 8px 16px rgba(0,0,0,.08)}
+  .cat.active{background:linear-gradient(90deg,#1dd35e,#0b8a5f);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(22,192,90,.4)}
+
+  .form-check-input:checked{background-color:var(--green);border-color:var(--green)}
+  .form-check-input:focus{box-shadow:0 0 0 .2rem rgba(22,192,90,.2);border-color:var(--green)}
+
+  .btn-signup{
+    background:linear-gradient(90deg,#1dd35e,#0b8a5f);color:#fff;font-weight:700;font-size:1.15rem;
+    border:none;border-radius:50px;padding:.8rem;box-shadow:0 10px 24px rgba(22,192,90,.4);transition:.25s;
+  }
+  .btn-signup:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(22,192,90,.5);color:#fff}
+  .divider-line{display:flex;align-items:center;gap:12px;font-weight:500;font-size:.9rem}
+  .divider-line::before,.divider-line::after{content:"";flex:1;height:1px;background:#cfd8ea}
+  .btn-social{
+    background:#fff;border:1.5px solid #d6def0;border-radius:18px;padding:.6rem;font-weight:500;color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;gap:.1rem;transition:.25s;width:100%;font-size:.92rem;
+  }
+  .btn-social:hover{background:#f2f6ff;transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.1)}
+  .g-icon{
+    font-weight:800;font-size:1.5rem;line-height:1;
+    background:conic-gradient(from -45deg,#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0);
+    -webkit-background-clip:text;background-clip:text;color:transparent
+  }
+  .fb-icon{color:#1877f2;font-size:1.5rem;line-height:1}
+  .btn-social.fb{color:#1877f2}
+
+  .alert-ok{display:none}
+
+  .fade-up{opacity:0;transform:translateY(30px);animation:up .9s forwards}
+  .fade-up.d2{animation-delay:.2s}
+  @keyframes up{to{opacity:1;transform:none}}
+
+  @media(max-width:991px){
+    .illus{display:none}
+    .brand{font-size:2.4rem}
+    .top-signin{justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<div class="page">
+  <div class="container-xl">
+    <div class="row g-4 align-items-start">
+
+      <!-- ============ LEFT ============ -->
+      <div class="col-lg-6 fade-up">
+        <div class="d-flex align-items-center gap-3 mb-4">
+          <div class="logo-mark">M<i class="bi bi-graph-up-arrow arrow"></i><span class="coin">₹</span></div>
+          <div>
+            <div class="brand">Money<b>Mate</b></div>
+            <div class="tag">Track Smart, Save More.</div>
+          </div>
+        </div>
+
+        <h1 class="join mt-4">Join <span>MoneyMate</span></h1>
+        <p class="sub mt-2 mb-4">Start Your Smart<br>Financial Journey Today!</p>
+
+        <div class="row">
+          <div class="col-md-7 col-lg-8 col-xl-6">
+            <div class="benefit"><div class="ic"><i class="bi bi-shield-check"></i></div><div><h6>Secure &amp; Private</h6><small>Your data is always safe</small></div></div>
+            <div class="benefit"><div class="ic"><i class="bi bi-bar-chart-fill"></i></div><div><h6>Track Expenses</h6><small>Stay on top of your spending</small></div></div>
+            <div class="benefit"><div class="ic"><i class="bi bi-piggy-bank-fill"></i></div><div><h6>Save More</h6><small>Reach your goals faster</small></div></div>
+            <div class="benefit"><div class="ic"><i class="bi bi-bullseye"></i></div><div><h6>Achieve Goals</h6><small>Plan and achieve your dreams</small></div></div>
+          </div>
+        </div>
+
+        <!-- Illustration (CSS/emoji based) -->
+        <div class="illus d-none d-lg-block" style="margin-top:-380px;margin-left:34%;width:66%;pointer-events:none">
+          <div class="script">Smart Choice<br>for a Better<br>Tomorrow</div>
+          <i class="bi bi-slash-lg spark" style="right:10%;top:90px;transform:rotate(30deg)"></i>
+          <i class="bi bi-slash-lg spark" style="right:6%;top:120px;transform:rotate(60deg);animation-delay:.6s"></i>
+          <div class="phone">
+            <i class="bi bi-graph-up-arrow big"></i>
+            <small>MoneyMate</small>
+            <div class="chk"><i class="bi bi-check-lg"></i></div>
+          </div>
+          <div class="girl"><div class="face">😉</div></div>
+          <div class="podium"></div>
+          <div class="piggy">🐷</div>
+          <div class="coin-stack"><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="big-coin">₹</div>
+          <i class="bi bi-flower1 plant"></i>
+        </div>
+      </div>
+
+      <!-- ============ RIGHT ============ -->
+      <div class="col-lg-6 fade-up d2">
+        <div class="top-signin">
+          <span>Already have an account?</span>
+          <a href="#" class="btn-outline-pill">Sign In <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="card-signup mx-auto" style="max-width:560px">
+          <div class="text-center mb-3">
+            <div class="d-flex justify-content-center mb-2"><div class="logo-mark">M<i class="bi bi-graph-up-arrow arrow"></i><span class="coin">₹</span></div></div>
+            <h2 class="mb-1">Create Your Account</h2>
+            <p class="small mb-0">It's quick and easy. Get started now!</p>
+          </div>
+
+          <form id="signupForm" novalidate>
+            <div class="field" data-f="name"><i class="bi bi-person-fill"></i><input type="text" id="name" placeholder="Full Name" autocomplete="name"></div>
+            <div class="err" id="e-name">Please enter your full name.</div>
+
+            <div class="field" data-f="email"><i class="bi bi-envelope-fill"></i><input type="email" id="email" placeholder="Email Address" autocomplete="email"></div>
+            <div class="err" id="e-email">Enter a valid email address.</div>
+
+            <div class="field" data-f="mobile"><i class="bi bi-telephone-fill"></i><input type="tel" id="mobile" placeholder="Mobile Number" maxlength="10" autocomplete="tel"></div>
+            <div class="err" id="e-mobile">Enter a valid 10-digit mobile number.</div>
+
+            <div class="field" data-f="pass"><i class="bi bi-lock-fill"></i><input type="password" id="pass" placeholder="Create Password" autocomplete="new-password">
+              <button type="button" class="tp" data-t="pass" aria-label="Show password"><i class="bi bi-eye-slash"></i></button></div>
+            <div class="err" id="e-pass">Password must be at least 6 characters.</div>
+
+            <div class="field" data-f="cpass"><i class="bi bi-lock-fill"></i><input type="password" id="cpass" placeholder="Confirm Password" autocomplete="new-password">
+              <button type="button" class="tp" data-t="cpass" aria-label="Show password"><i class="bi bi-eye-slash"></i></button></div>
+            <div class="err" id="e-cpass">Passwords do not match.</div>
+
+            <div class="cat-label">Select Your Category</div>
+            <div class="cats" id="cats">
+              <div class="cat active" data-v="Student"><i class="bi bi-person-fill"></i>Student</div>
+              <div class="cat" data-v="Working Professional"><i class="bi bi-briefcase-fill"></i>Working Professional</div>
+              <div class="cat" data-v="Other"><i class="bi bi-three-dots"></i>Other</div>
+            </div>
+
+            <div class="form-check mb-3 small">
+              <input class="form-check-input" type="checkbox" id="agree" checked>
+              <label class="form-check-label" for="agree">I agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a></label>
+            </div>
+            <div class="err" id="e-agree" style="margin-top:-.6rem">Please accept the terms to continue.</div>
+
+            <button class="btn btn-signup w-100 mb-3" type="submit"><i class="bi bi-person-plus-fill me-2"></i>Sign Up <i class="bi bi-arrow-right ms-1"></i></button>
+
+            <div class="divider-line mb-3"><span>or continue with</span></div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-6"><button type="button" class="btn-social"><span class="g-icon">G</span>Continue with Google</button></div>
+              <div class="col-6"><button type="button" class="btn-social fb"><i class="bi bi-facebook fb-icon"></i>Continue with Facebook</button></div>
+            </div>
+
+            <p class="text-center small mb-0">Already have an account? <a href="#">Sign In</a></p>
+          </form>
+
+          <div id="ok" class="alert alert-success alert-ok mt-3 py-2 small"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Show / hide password
+  document.querySelectorAll('.tp').forEach(btn => btn.addEventListener('click', () => {
+    const inp = document.getElementById(btn.dataset.t);
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    btn.querySelector('i').className = show ? 'bi bi-eye' : 'bi bi-eye-slash';
+  }));
+
+  // Category selector
+  let category = 'Student';
+  document.querySelectorAll('.cat').forEach(c => c.addEventListener('click', () => {
+    document.querySelectorAll('.cat').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    category = c.dataset.v;
+  }));
+
+  // Validation helpers
+  function flag(id, bad) {
+    const f = document.querySelector(`[data-f="${id}"]`);
+    const e = document.getElementById('e-' + id);
+    if (f) f.classList.toggle('invalid', bad);
+    if (e) e.style.display = bad ? 'block' : 'none';
+    return !bad;
+  }
+
+  document.getElementById('signupForm').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const pass = document.getElementById('pass').value;
+    const cpass = document.getElementById('cpass').value;
+
+    const checks = [
+      flag('name',  v('name').length < 2),
+      flag('email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))),
+      flag('mobile',!/^[6-9]\d{9}$/.test(v('mobile'))),
+      flag('pass',  pass.length < 6),
+      flag('cpass', pass !== cpass || !cpass)
+    ];
+    const agreeOk = document.getElementById('agree').checked;
+    document.getElementById('e-agree').style.display = agreeOk ? 'none' : 'block';
+
+    const ok = document.getElementById('ok');
+    if (checks.every(Boolean) && agreeOk) {
+      ok.style.display = 'block';
+      ok.textContent = `Welcome, ${v('name').split(' ')[0]}! Your ${category} account is ready. (demo – connect to your backend)`;
+      ev.target.reset();
+      document.querySelectorAll('.cat').forEach((x, i) => x.classList.toggle('active', i === 0));
+      category = 'Student';
+    } else {
+      ok.style.display = 'none';
+    }
+  });
+
+  // Mobile: digits only
+  document.getElementById('mobile').addEventListener('input', e => {
+    e.target.value = e.target.value.replace(/\D/g, '');
+  });
+</script>
+</body>
+</html>
